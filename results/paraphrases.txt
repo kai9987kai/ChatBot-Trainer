@@ -1,0 +1,2 @@
+Built-in challenge and custom import agree on all 43 examples.
+{'Neural': {'correct': 26, 'accuracy': 0.6046511627906976, 'abstained': 0, 'coverage': 1}, 'Retrieval': {'correct': 15, 'accuracy': 0.3488372093023256, 'abstained': 28, 'coverage': 0.3488372093023256}, 'Hybrid': {'correct': 17, 'accuracy': 0.3953488372093023, 'abstained': 25, 'coverage': 0.4186046511627907}}

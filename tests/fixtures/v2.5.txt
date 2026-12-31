@@ -1,0 +1,840 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Advanced Chatbot Research Hybrid v2.5</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.13.0/dist/tf.min.js"></script>
+  <style>
+    :root{
+      --bg:#07110b; --panel:#0b1d12; --panel2:#102818; --text:#c8ffd8; --muted:#7fe39d;
+      --accent:#00ff66; --accent2:#00c7ff; --warn:#ffd166; --danger:#ff5c7a; --ok:#67ff9a;
+      --line:rgba(0,255,102,.35); --shadow:0 18px 55px rgba(0,0,0,.42);
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:radial-gradient(circle at top left,#102818,#07110b 42%,#020604);color:var(--text);font-family:Consolas,ui-monospace,Menlo,monospace;min-height:100vh;}
+    header{position:sticky;top:0;z-index:10;background:rgba(7,17,11,.92);backdrop-filter:blur(12px);border-bottom:1px solid var(--line);padding:14px 18px;display:flex;gap:16px;align-items:center;justify-content:space-between;}
+    h1{font-size:20px;margin:0;color:var(--accent);letter-spacing:.5px}.sub{font-size:12px;color:var(--muted)}
+    main{display:grid;grid-template-columns:370px 1fr 370px;gap:14px;padding:14px;max-width:1800px;margin:0 auto}.stack{display:flex;flex-direction:column;gap:14px}
+    .card{background:linear-gradient(180deg,rgba(16,40,24,.97),rgba(8,22,13,.98));border:1px solid var(--line);border-radius:16px;box-shadow:var(--shadow);padding:14px;}
+    h2{font-size:15px;margin:0 0 10px;color:#9dffb7}.row{display:grid;grid-template-columns:1fr 1fr;gap:8px}.row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+    button,input,textarea,select{width:100%;background:#061108;color:var(--text);border:1px solid var(--line);border-radius:10px;padding:10px;font-family:inherit;font-size:13px;outline:none;}
+    textarea{min-height:72px;resize:vertical;line-height:1.35}button{cursor:pointer;transition:.15s transform,.15s background,.15s color}button:hover:not(:disabled){background:var(--accent);color:#001b08;transform:translateY(-1px)}button:disabled{opacity:.45;cursor:not-allowed}.mini{font-size:11px;color:var(--muted);line-height:1.35}.status{font-style:italic;color:var(--muted);min-height:18px;font-size:12px;margin:8px 0 0}.pillbar{display:flex;gap:6px;flex-wrap:wrap}.pill{border:1px solid var(--line);background:#061108;border-radius:999px;padding:5px 8px;font-size:11px;color:var(--muted)}
+    #chatbox{height:520px;overflow-y:auto;background:rgba(0,0,0,.55);border:1px solid var(--line);border-radius:16px;padding:14px;white-space:pre-wrap;line-height:1.45}.msg{margin:0 0 12px;padding:10px;border-radius:12px;border:1px solid rgba(0,255,102,.18)}.user{background:rgba(0,199,255,.08)}.bot{background:rgba(0,255,102,.07)}.sys{background:rgba(255,209,102,.07);color:#ffe8a6}.label{color:var(--accent2);font-weight:bold}.bot .label{color:var(--accent)}
+    .meter{height:9px;background:#020604;border:1px solid var(--line);border-radius:999px;overflow:hidden}.fill{height:100%;width:0;background:linear-gradient(90deg,var(--danger),var(--warn),var(--ok));transition:width .25s}.kv{display:grid;grid-template-columns:1fr auto;gap:6px;font-size:12px;padding:4px 0;border-bottom:1px dashed rgba(0,255,102,.15)}.kv:last-child{border-bottom:0}.log{height:170px;overflow:auto;background:#020604;border:1px solid var(--line);border-radius:12px;padding:10px;font-size:11px;color:#9dffb7;white-space:pre-wrap}.chart{width:100%;height:130px;background:#020604;border:1px solid var(--line);border-radius:12px}.danger{color:var(--danger)}.ok{color:var(--ok)}.warn{color:var(--warn)}
+    details{border:1px solid rgba(0,255,102,.2);border-radius:12px;padding:10px;background:rgba(0,0,0,.18)}summary{cursor:pointer;color:#9dffb7}.smallbtn{padding:7px;font-size:12px}.rangeLabel{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);margin-top:8px}
+    @media(max-width:1180px){main{grid-template-columns:1fr}.card{border-radius:12px}#chatbox{height:420px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div>
+      <h1>Advanced Chatbot Research Hybrid v2.5</h1>
+      <div class="sub">TF-IDF + neural classifier + distillation + retrieval fallback + confidence-gate switch + current-model chat</div>
+    </div>
+    <div class="pillbar">
+      <span class="pill" id="pillBackend">backend: loading</span>
+      <span class="pill" id="pillData">examples: 0</span>
+      <span class="pill" id="pillVocab">vocab: 0</span>
+      <span class="pill" id="pillModel">model: none</span>
+    </div>
+  </header>
+
+  <main>
+    <section class="stack">
+      <div class="card">
+        <h2>1. Train & Distill</h2>
+        <button id="btnTrain">Train Large Model</button>
+        <p id="statusTrain" class="status">Idle</p>
+        <button id="btnDistill" disabled>Distill to Small Model</button>
+        <p id="statusDistill" class="status">Not distilled</p>
+        <canvas id="lossChart" class="chart" width="330" height="130"></canvas>
+        <div class="row3" style="margin-top:8px">
+          <button class="smallbtn" id="btnEval" disabled>Evaluate</button>
+          <button class="smallbtn" id="btnStop" disabled>Stop</button>
+          <button class="smallbtn" id="btnResetModel">Reset Model</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Save / Load</h2>
+        <button id="btnSave" disabled>Download Small Model + Meta</button>
+        <button id="btnSaveIdx" disabled>Save Model + Meta to IndexedDB</button>
+        <button id="btnLoadIdx">Load Model + Meta from IndexedDB</button>
+        <button id="btnLoadFiles">Load from JSON + BIN + Meta</button>
+        <input type="file" id="fileJSON" accept=".json" />
+        <input type="file" id="fileBIN" accept=".bin" />
+        <input type="file" id="fileMETA" accept=".json" />
+        <p id="statusLoad" class="status">No model loaded</p>
+      </div>
+
+      <div class="card">
+        <h2>3. Dataset Lab</h2>
+        <div class="row">
+          <button id="btnExportData">Export Dataset</button>
+          <button id="btnImportData">Import Dataset JSON</button>
+        </div>
+        <input type="file" id="fileDATA" accept=".json" />
+        <div class="row">
+          <button id="btnCleanData">Clean + Deduplicate</button>
+          <button id="btnRestoreStarter">Restore Starter Data</button>
+        </div>
+        <details style="margin-top:10px">
+          <summary>Manual example editor</summary>
+          <textarea id="newInput" placeholder="User input"></textarea>
+          <textarea id="newOutput" placeholder="Bot output"></textarea>
+          <button id="btnAddExample">Add / Teach Example</button>
+        </details>
+        <p class="mini">Tip: import a JSON array of {"input":"...","output":"..."} pairs, or an object with rawData / pairs.</p>
+      </div>
+    </section>
+
+    <section class="stack">
+      <div class="card">
+        <h2>4. Chat</h2>
+        <div id="chatbox"></div>
+        <textarea id="userInput" rows="3" placeholder="Type message… Enter sends, Shift+Enter makes a new line"></textarea>
+        <div class="row">
+          <button id="btnSend" disabled>Send</button>
+          <button id="btnClearChat">Clear Chat</button>
+        </div>
+        <div class="row" style="margin-top:8px">
+          <button id="btnToggleConfidenceGate">Confidence Gate: ON</button>
+          <button id="btnToggleChatMode">Chat Mode: Hybrid</button>
+        </div>
+        <p id="statusReply" class="status"></p>
+        <p class="mini">Confidence Gate ON abstains on weak predictions. OFF lets the current model answer anyway. Current Model Only bypasses retrieval and hybrid scoring for direct neural-model testing.</p>
+      </div>
+    </section>
+
+    <section class="stack">
+      <div class="card">
+        <h2>5. Hybrid Inference Controls</h2>
+        <label class="rangeLabel"><span>Neural weight</span><span id="neuralWeightVal">0.65</span></label>
+        <input id="neuralWeight" type="range" min="0" max="1" step="0.05" value="0.65" />
+        <label class="rangeLabel"><span>Confidence threshold</span><span id="confidenceVal">0.35</span></label>
+        <input id="confidence" type="range" min="0" max="1" step="0.05" value="0.35" />
+        <label class="rangeLabel"><span>Top-k inspection</span><span id="topKVal">5</span></label>
+        <input id="topK" type="range" min="1" max="10" step="1" value="5" />
+        <div class="row" style="margin-top:10px">
+          <button id="btnToggleRag">Retrieval: ON</button>
+          <button id="btnToggleExplain">Explain: ON</button>
+        </div>
+        <div style="margin-top:12px">
+          <div class="kv"><span>Last confidence</span><b id="metricConf">-</b></div>
+          <div class="meter"><div class="fill" id="confFill"></div></div>
+          <div class="kv"><span>Last retrieval cosine</span><b id="metricCos">-</b></div>
+          <div class="kv"><span>Decision path</span><b id="metricPath">-</b></div>
+          <div class="kv"><span>Training accuracy</span><b id="metricAcc">-</b></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>6. Top Matches</h2>
+        <div id="topMatches" class="log">No inference yet.</div>
+      </div>
+
+      <div class="card">
+        <h2>7. System Log</h2>
+        <div id="log" class="log"></div>
+      </div>
+
+      <div class="card">
+        <h2>What Changed</h2>
+        <p class="mini">
+          Added metadata-safe reloads, deduplication, validation split, loss chart, confidence thresholding,
+          nearest-neighbour retrieval, hybrid scoring, teach-new-example mode, JSON dataset import/export,
+          and better tensor disposal to avoid memory leaks during chat.
+        </p>
+      </div>
+    </section>
+  </main>
+
+<script>
+(function(){
+  'use strict';
+
+  var MODEL_KEY = 'advanced_chatbot_small_v2';
+  var META_KEY = 'advanced_chatbot_meta_v2';
+  var DATA_KEY = 'advanced_chatbot_dataset_v2';
+  var SEP = '<|>';
+
+  var cfg = {
+    maxHistory: 3,
+    ngram: 2,
+    minTokenLength: 1,
+    lr: 0.003,
+    l2: 0.006,
+    dropout: 0.35,
+    patience: 14,
+    epochsLarge: 55,
+    epochsSmall: 65,
+    batchSize: 24,
+    validationSplit: 0.15,
+    neuralWeight: 0.65,
+    confidence: 0.35,
+    confidenceGateOn: true,
+    chatMode: 'hybrid',
+    topK: 5,
+    retrievalOn: true,
+    explainOn: true
+  };
+
+  var starterPairs = [
+    { input:'hello', output:'Hi there! How can I help you today?' },
+    { input:'hi there', output:'Hello! Great to connect. What are you working on?' },
+    { input:'hey', output:'Hey! How’s your day going?' },
+    { input:'how are you', output:"I'm functioning normally and ready to help. How are you?" },
+    { input:'what is your name', output:'I am Lexi, a browser-trained TensorFlow.js chatbot.' },
+    { input:'what is tfidf', output:'TF-IDF scores words by how important they are in one document compared with the whole dataset.' },
+    { input:'explain stemming', output:'Stemming reduces related words to a simpler root form so matching becomes more robust.' },
+    { input:'what are n grams', output:'N-grams are token groups such as single words, pairs of words, or longer phrases.' },
+    { input:'what is transfer learning', output:'Transfer learning reuses knowledge from one model or task to improve another related task.' },
+    { input:'what is distillation', output:'Knowledge distillation trains a smaller student model to imitate a larger teacher model.' },
+    { input:'how do i train models in tfjs', output:'Prepare tensors, define a model, compile it, then call model.fit with training data.' },
+    { input:'what is deep learning', output:'Deep learning uses neural networks with many layers to learn patterns from data.' },
+    { input:'what is bag of words', output:'Bag-of-words represents text by token counts and ignores most grammar and order.' },
+    { input:'what are word embeddings', output:'Word embeddings represent words or sentences as vectors where similar meanings are near each other.' },
+    { input:'explain transformers', output:'Transformers use attention to compare parts of an input sequence and model context effectively.' },
+    { input:'what is rag', output:'Retrieval-augmented generation first finds relevant information, then uses it to ground the answer.' },
+    { input:'how can i improve this chatbot', output:'Add more diverse examples, use validation metrics, add retrieval fallback, and save metadata with the model.' },
+    { input:'thanks', output:'You’re welcome!' },
+    { input:'thank you', output:'Glad I could help.' },
+    { input:'bye', output:'Goodbye! Come back whenever you want to improve the model.' },
+    { input:'tell me a joke', output:'Why did the neural network cross the road? To reduce the loss on the other side.' },
+    { input:'why is my answer wrong', output:'The model may be matching surface tokens instead of meaning. Add a corrected training example and retrain.' },
+    { input:'can you learn new things now', output:'I can learn new examples when you add them to the dataset and retrain or save them locally.' },
+    { input:'what are your limitations', output:'I am a small browser chatbot, so I rely on local examples and may fail on topics outside the dataset.' },
+    { input:'explain gradient descent', output:'Gradient descent updates model weights in the direction that reduces the loss function.' },
+    { input:'what is cross validation', output:'Cross-validation estimates how well a model generalizes by testing it on held-out data splits.' },
+    { input:'what is bayesian inference', output:'Bayesian inference updates beliefs by combining prior probability with new evidence.' },
+    { input:'what is quantum entanglement', output:'Entanglement links quantum systems so measurements are correlated beyond classical expectations.' },
+    { input:'what is noethers theorem', output:'Noether’s theorem connects continuous symmetries with conservation laws.' },
+    { input:'what is gauge symmetry', output:'Gauge symmetry is a local invariance principle that constrains interactions in field theories.' },
+    { input:'what is a markov chain', output:'A Markov chain is a process where the next state depends only on the current state.' },
+    { input:'what is a neural network', output:'A neural network is a layered mathematical model that learns patterns by adjusting connection weights.' },
+    { input:'how do i debug javascript undefined', output:'Check return statements, variable names, async timing, and whether the value exists before using it.' },
+    { input:'center a div css', output:'Use a flex parent with display:flex, align-items:center, and justify-content:center.' },
+    { input:'what is oauth', output:'OAuth lets users grant limited access with tokens instead of sharing passwords.' },
+    { input:'what is phishing', output:'Phishing is a trick that impersonates a trusted source to steal sensitive information.' },
+    { input:'i feel stressed', output:'I’m sorry you’re dealing with that. Try breaking the problem into one small next step.' },
+    { input:'i am confused', output:'No problem. Tell me the part that feels unclear and I can explain it another way.' },
+    { input:'you made a mistake', output:'Thanks for catching that. Add the corrected response and I can learn it after retraining.' },
+    { input:'what is the capital of france', output:'The capital of France is Paris.' },
+    { input:'what is photosynthesis', output:'Photosynthesis lets plants use light, water, and carbon dioxide to make sugars and oxygen.' },
+    { input:'what is supply and demand', output:'Supply is how much is available; demand is how much people want. Their balance affects price.' },
+    { input:'what is critical thinking', output:'Critical thinking means questioning assumptions, checking evidence, and reasoning carefully.' }
+  ];
+
+  var dataset = [];
+  var vocab = {}, idf = {}, outputList = [], outputMap = {}, trainingVectors = [];
+  var largeModel = null, smallModel = null, activeModel = null;
+  var conversationHistory = [];
+  var lossSeries = [];
+  var stopRequested = false;
+
+  function el(id){ return document.getElementById(id); }
+  function now(){ return new Date().toLocaleTimeString(); }
+  function log(msg){ el('log').textContent += '[' + now() + '] ' + msg + '\n'; el('log').scrollTop = el('log').scrollHeight; }
+  function setStatus(id,msg){ el(id).textContent = msg; }
+  function clamp(x,a,b){ return Math.max(a, Math.min(b, x)); }
+  function unique(arr){ return Array.from(new Set(arr)); }
+
+  function updatePills(){
+    el('pillData').textContent = 'examples: ' + dataset.length;
+    el('pillVocab').textContent = 'vocab: ' + Object.keys(vocab).length;
+    el('pillModel').textContent = 'model: ' + (activeModel === smallModel && smallModel ? 'small' : activeModel === largeModel && largeModel ? 'large' : 'none');
+  }
+
+  async function initBackend(){
+    try{
+      await tf.ready();
+      var backends = ['webgl','cpu'];
+      for(var i=0;i<backends.length;i++){
+        try{ await tf.setBackend(backends[i]); await tf.ready(); break; }catch(e){}
+      }
+      el('pillBackend').textContent = 'backend: ' + tf.getBackend();
+      log('TensorFlow.js ready on backend: ' + tf.getBackend());
+    }catch(err){
+      el('pillBackend').textContent = 'backend: error';
+      log('Backend error: ' + err.message);
+    }
+  }
+
+  function normalizeText(text){
+    return String(text || '')
+      .toLowerCase()
+      .replace(/[’‘]/g,"'")
+      .replace(/[“”]/g,'"')
+      .replace(/[^a-z0-9_+\-.'?\s]/g,' ')
+      .replace(/\s+/g,' ')
+      .trim();
+  }
+
+  function lightStem(w){
+    if(!w || w.length < 4) return w;
+    return w
+      .replace(/(ingly|edly)$/,'')
+      .replace(/(ing|ers|ies|ied|ed|ly|es|s)$/,'')
+      .replace(/(ation)$/,'ate');
+  }
+
+  function tokenize(text){
+    var words = normalizeText(text).split(/\s+/).filter(function(w){ return w.length >= cfg.minTokenLength; });
+    words = words.map(lightStem);
+    var toks = words.slice();
+    for(var n=2;n<=cfg.ngram;n++){
+      for(var i=0;i+n<=words.length;i++) toks.push(words.slice(i,i+n).join('_'));
+    }
+    return toks;
+  }
+
+  function cleanPairs(pairs){
+    var seen = {}, out = [];
+    (pairs || []).forEach(function(p){
+      if(!p) return;
+      var input = String(p.input || p.prompt || p.user || '').trim();
+      var output = String(p.output || p.response || p.bot || '').trim();
+      if(!input || !output) return;
+      var key = normalizeText(input) + '=>' + normalizeText(output);
+      if(seen[key]) return;
+      seen[key] = true;
+      out.push({ input:input, output:output });
+    });
+    return out;
+  }
+
+  function extractPairsFromPayload(data){
+    var pairs = [];
+    function addPair(input, output){
+      if(input && output) pairs.push({ input:String(input), output:String(output) });
+    }
+    function walk(node){
+      if(!node) return;
+      if(Array.isArray(node)){
+        var looksLikeConversation = node.some(function(x){ return x && typeof x === 'object' && x.speaker; });
+        if(looksLikeConversation){
+          for(var i=0;i<node.length;i++){
+            var cur = node[i], next = node[i+1];
+            if(cur && next && cur.speaker === 'user' && next.speaker === 'bot') addPair(cur.text, next.text);
+            if(cur && cur.input && cur.output) addPair(cur.input, cur.output);
+          }
+        }else{
+          node.forEach(walk);
+        }
+        return;
+      }
+      if(typeof node === 'object'){
+        if(node.input && node.output) addPair(node.input, node.output);
+        ['rawData','pairs','dataset','conversationalRawData','conversations'].forEach(function(k){ if(node[k]) walk(node[k]); });
+      }
+    }
+    walk(data);
+    return cleanPairs(pairs);
+  }
+
+  function saveDatasetLocal(){ localStorage.setItem(DATA_KEY, JSON.stringify(dataset)); }
+  function loadDatasetLocal(){
+    try{
+      var saved = JSON.parse(localStorage.getItem(DATA_KEY) || 'null');
+      dataset = cleanPairs(Array.isArray(saved) ? saved : starterPairs);
+    }catch(e){ dataset = cleanPairs(starterPairs); }
+    updatePills();
+  }
+
+  function buildVocab(){
+    vocab = {}; idf = {}; outputMap = {}; trainingVectors = [];
+    outputList = unique(dataset.map(function(p){ return p.output; }));
+    outputList.forEach(function(o,i){ outputMap[o]=i; });
+    var df = {}, docs = dataset.map(function(p){ return p.input; });
+    docs.forEach(function(doc){
+      var seen = {};
+      tokenize(doc).forEach(function(tok){
+        if(vocab[tok] == null) vocab[tok] = Object.keys(vocab).length;
+        if(!seen[tok]){ df[tok] = (df[tok] || 0) + 1; seen[tok] = true; }
+      });
+    });
+    var N = Math.max(1, docs.length);
+    Object.keys(vocab).forEach(function(tok){ idf[tok] = Math.log((N + 1) / ((df[tok] || 0) + 1)) + 1; });
+    trainingVectors = dataset.map(function(p){ return tfidfVec(p.input); });
+    updatePills();
+    return { nIn:Object.keys(vocab).length, nOut:outputList.length };
+  }
+
+  function tfidfVec(text){
+    var n = Object.keys(vocab).length;
+    var vec = new Float32Array(n);
+    var toks = tokenize(text);
+    var counts = {};
+    toks.forEach(function(t){ if(vocab[t] != null) counts[t] = (counts[t] || 0) + 1; });
+    var denom = Math.max(1, toks.length), norm = 0;
+    Object.keys(counts).forEach(function(t){
+      var score = (counts[t] / denom) * (idf[t] || 1);
+      var idx = vocab[t];
+      vec[idx] = score;
+      norm += score * score;
+    });
+    norm = Math.sqrt(norm) || 1;
+    for(var i=0;i<vec.length;i++) vec[i] /= norm;
+    return Array.from(vec);
+  }
+
+  function cosine(a,b){
+    var dot=0, na=0, nb=0;
+    for(var i=0;i<a.length;i++){ dot += a[i]*b[i]; na += a[i]*a[i]; nb += b[i]*b[i]; }
+    return dot / ((Math.sqrt(na) || 1) * (Math.sqrt(nb) || 1));
+  }
+
+  function prepData(){
+    if(!Object.keys(vocab).length) buildVocab();
+    var X = dataset.map(function(p){ return tfidfVec(p.input); });
+    var Y = dataset.map(function(p){ return outputMap[p.output]; });
+    return { X:X, Y:Y, outs:outputList };
+  }
+
+  function makeLarge(nIn,nOut){
+    var reg = tf.regularizers.l2({ l2:cfg.l2 });
+    var m = tf.sequential();
+    m.add(tf.layers.dense({ inputShape:[nIn], units:384, activation:'relu', kernelRegularizer:reg }));
+    m.add(tf.layers.batchNormalization());
+    m.add(tf.layers.dropout({ rate:cfg.dropout }));
+    m.add(tf.layers.dense({ units:192, activation:'relu', kernelRegularizer:reg }));
+    m.add(tf.layers.dropout({ rate:cfg.dropout }));
+    m.add(tf.layers.dense({ units:96, activation:'relu', kernelRegularizer:reg }));
+    m.add(tf.layers.dense({ units:nOut, activation:'softmax' }));
+    m.compile({ optimizer:tf.train.adam(cfg.lr), loss:'categoricalCrossentropy', metrics:['accuracy'] });
+    return m;
+  }
+
+  function makeSmall(nIn,nOut){
+    var m = tf.sequential();
+    m.add(tf.layers.dense({ inputShape:[nIn], units:96, activation:'relu' }));
+    m.add(tf.layers.dropout({ rate:0.15 }));
+    m.add(tf.layers.dense({ units:48, activation:'relu' }));
+    m.add(tf.layers.dense({ units:nOut, activation:'softmax' }));
+    m.compile({ optimizer:tf.train.adam(cfg.lr * 0.55), loss:'categoricalCrossentropy', metrics:['accuracy'] });
+    return m;
+  }
+
+  function drawLoss(){
+    var c = el('lossChart'), ctx = c.getContext('2d'), w=c.width, h=c.height;
+    ctx.clearRect(0,0,w,h);
+    ctx.fillStyle = '#020604'; ctx.fillRect(0,0,w,h);
+    ctx.strokeStyle = 'rgba(0,255,102,.25)'; ctx.lineWidth = 1;
+    for(var x=0;x<w;x+=33){ ctx.beginPath(); ctx.moveTo(x,0); ctx.lineTo(x,h); ctx.stroke(); }
+    for(var y=0;y<h;y+=26){ ctx.beginPath(); ctx.moveTo(0,y); ctx.lineTo(w,y); ctx.stroke(); }
+    if(lossSeries.length < 2) return;
+    var max = Math.max.apply(null, lossSeries), min = Math.min.apply(null, lossSeries);
+    var span = max - min || 1;
+    ctx.strokeStyle = '#00ff66'; ctx.lineWidth = 2; ctx.beginPath();
+    lossSeries.forEach(function(v,i){
+      var px = (i/(lossSeries.length-1)) * (w-12) + 6;
+      var py = h - 8 - ((v-min)/span) * (h-18);
+      if(i===0) ctx.moveTo(px,py); else ctx.lineTo(px,py);
+    });
+    ctx.stroke();
+    ctx.fillStyle = '#7fe39d'; ctx.font = '10px Consolas'; ctx.fillText('loss ' + lossSeries[lossSeries.length-1].toFixed(4), 8, 14);
+  }
+
+  async function trainLarge(){
+    if(dataset.length < 2){ alert('Add at least two examples first.'); return; }
+    stopRequested = false;
+    el('btnStop').disabled = false;
+    setStatus('statusTrain','Building vocabulary...');
+    var sizes = buildVocab();
+    var pd = prepData();
+    lossSeries = []; drawLoss();
+    if(largeModel) largeModel.dispose();
+    largeModel = makeLarge(sizes.nIn, pd.outs.length);
+    var X = tf.tensor2d(pd.X, [pd.X.length, sizes.nIn]);
+    var yIdx = tf.tensor1d(pd.Y, 'int32');
+    var Y = tf.oneHot(yIdx, pd.outs.length).toFloat();
+    yIdx.dispose();
+    var bestLoss = Infinity, stale = 0;
+    log('Training large model with ' + pd.X.length + ' examples, ' + sizes.nIn + ' features, ' + pd.outs.length + ' outputs.');
+    await largeModel.fit(X, Y, {
+      epochs: cfg.epochsLarge,
+      batchSize: cfg.batchSize,
+      shuffle: true,
+      validationSplit: cfg.validationSplit,
+      callbacks:{
+        onEpochEnd: async function(epoch, logs){
+          var loss = logs.val_loss || logs.loss;
+          lossSeries.push(loss); drawLoss();
+          var acc = logs.acc || logs.accuracy || 0;
+          el('metricAcc').textContent = (acc*100).toFixed(1) + '%';
+          setStatus('statusTrain','Ep '+(epoch+1)+'/'+cfg.epochsLarge+' loss='+(logs.loss||0).toFixed(4)+' val='+(logs.val_loss||0).toFixed(4));
+          if(loss < bestLoss - 1e-5){ bestLoss = loss; stale = 0; } else stale++;
+          if(stale >= cfg.patience || stopRequested) largeModel.stopTraining = true;
+          await tf.nextFrame();
+        }
+      }
+    });
+    X.dispose(); Y.dispose();
+    activeModel = largeModel;
+    el('btnDistill').disabled = false;
+    el('btnSaveIdx').disabled = false;
+    el('btnEval').disabled = false;
+    el('btnSend').disabled = false;
+    el('btnStop').disabled = true;
+    updatePills();
+    setStatus('statusTrain','Large model trained.');
+    log('Large model training complete. Tensors live: ' + tf.memory().numTensors);
+  }
+
+  async function distillSmall(){
+    if(!largeModel){ alert('Train the large model first.'); return; }
+    stopRequested = false;
+    setStatus('statusDistill','Distilling small model...');
+    var sizes = buildVocab();
+    var pd = prepData();
+    var X = tf.tensor2d(pd.X, [pd.X.length, sizes.nIn]);
+    var soft = largeModel.predict(X);
+    if(smallModel) smallModel.dispose();
+    smallModel = makeSmall(sizes.nIn, pd.outs.length);
+    await smallModel.fit(X, soft, {
+      epochs: cfg.epochsSmall,
+      batchSize: cfg.batchSize,
+      shuffle:true,
+      validationSplit: cfg.validationSplit,
+      callbacks:{
+        onEpochEnd: async function(epoch, logs){
+          setStatus('statusDistill','Ep '+(epoch+1)+'/'+cfg.epochsSmall+' loss='+(logs.loss||0).toFixed(4));
+          await tf.nextFrame();
+        }
+      }
+    });
+    X.dispose(); soft.dispose();
+    activeModel = smallModel;
+    el('btnSave').disabled = false;
+    el('btnSaveIdx').disabled = false;
+    el('btnEval').disabled = false;
+    el('btnSend').disabled = false;
+    updatePills();
+    setStatus('statusDistill','Small distilled model ready.');
+    log('Distillation complete. Small model active.');
+  }
+
+  function getMeta(){
+    return {
+      version:2,
+      createdAt:new Date().toISOString(),
+      cfg:cfg,
+      vocab:vocab,
+      idf:idf,
+      outputList:outputList,
+      dataset:dataset
+    };
+  }
+
+  function applyMeta(meta){
+    if(!meta || !meta.vocab || !meta.idf || !Array.isArray(meta.outputList)) throw new Error('Invalid metadata file.');
+    cfg = Object.assign(cfg, meta.cfg || {});
+    vocab = meta.vocab; idf = meta.idf; outputList = meta.outputList;
+    outputMap = {}; outputList.forEach(function(o,i){ outputMap[o]=i; });
+    if(Array.isArray(meta.dataset)){ dataset = cleanPairs(meta.dataset); saveDatasetLocal(); }
+    trainingVectors = dataset.map(function(p){ return tfidfVec(p.input); });
+    syncControls(); updatePills();
+  }
+
+  async function saveDownloads(){
+    if(!smallModel){ alert('Distill a small model first.'); return; }
+    await smallModel.save('downloads://chatbot_small_v2');
+    var meta = getMeta();
+    var b = new Blob([JSON.stringify(meta,null,2)], { type:'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = 'chatbot_meta_v2.json';
+    a.click();
+    URL.revokeObjectURL(a.href);
+    log('Downloaded small model plus metadata.');
+  }
+
+  async function saveIndexedDB(){
+    var modelToSave = smallModel || activeModel;
+    if(!modelToSave){ alert('Train or load a model first.'); return; }
+    await modelToSave.save('indexeddb://' + MODEL_KEY);
+    localStorage.setItem(META_KEY, JSON.stringify(getMeta()));
+    saveDatasetLocal();
+    setStatus('statusLoad','Model + metadata saved locally.');
+    log('Saved model to IndexedDB and metadata to localStorage.');
+  }
+
+  async function loadIndexedDB(){
+    try{
+      var meta = JSON.parse(localStorage.getItem(META_KEY) || 'null');
+      if(!meta) throw new Error('No metadata found. Save model + metadata first.');
+      applyMeta(meta);
+      smallModel = await tf.loadLayersModel('indexeddb://' + MODEL_KEY);
+      activeModel = smallModel;
+      el('btnSend').disabled = false;
+      el('btnSave').disabled = false;
+      el('btnSaveIdx').disabled = false;
+      el('btnEval').disabled = false;
+      setStatus('statusLoad','Loaded model + metadata from IndexedDB.');
+      updatePills();
+      log('Loaded local model and metadata.');
+    }catch(err){
+      setStatus('statusLoad','Load error: ' + err.message);
+      log('IndexedDB load error: ' + err.message);
+    }
+  }
+
+  async function loadFiles(){
+    var jf = el('fileJSON').files[0], bf = el('fileBIN').files[0], mf = el('fileMETA').files[0];
+    if(!jf || !bf || !mf){ alert('Select model JSON, weights BIN, and chatbot_meta_v2.json.'); return; }
+    try{
+      var meta = JSON.parse(await mf.text());
+      applyMeta(meta);
+      var json = JSON.parse(await jf.text());
+      if(json.weightsManifest) json.weightsManifest.forEach(function(w){ w.paths = [bf.name]; });
+      var modelFile = new File([JSON.stringify(json)], jf.name, { type:'application/json' });
+      smallModel = await tf.loadLayersModel(tf.io.browserFiles([modelFile, bf]));
+      activeModel = smallModel;
+      el('btnSend').disabled = false;
+      el('btnSave').disabled = false;
+      el('btnSaveIdx').disabled = false;
+      el('btnEval').disabled = false;
+      setStatus('statusLoad','Loaded model + metadata from files.');
+      updatePills();
+      log('Loaded model from files.');
+    }catch(err){
+      setStatus('statusLoad','File load error: ' + err.message);
+      log('File load error: ' + err.message);
+    }
+  }
+
+  function topRetrieval(vec, k){
+    var rows = dataset.map(function(p,i){ return { index:i, input:p.input, output:p.output, cosine:cosine(vec, trainingVectors[i] || []) }; });
+    rows.sort(function(a,b){ return b.cosine - a.cosine; });
+    return rows.slice(0,k);
+  }
+
+  async function neuralPredict(vec){
+    if(!activeModel) return null;
+    var probs = tf.tidy(function(){
+      var x = tf.tensor2d([vec], [1, vec.length]);
+      return activeModel.predict(x).dataSync();
+    });
+    return Array.from(probs);
+  }
+
+  function renderTopMatches(items, neuralTop){
+    var s = '';
+    if(neuralTop && neuralTop.length){
+      s += 'Neural top outputs:\n';
+      neuralTop.forEach(function(t,i){ s += (i+1)+'. '+(t.prob*100).toFixed(1)+'% — '+t.output+'\n'; });
+      s += '\n';
+    }
+    s += 'Retrieval nearest examples:\n';
+    items.forEach(function(t,i){ s += (i+1)+'. cos=' + t.cosine.toFixed(3) + ' | ' + t.input + ' => ' + t.output + '\n'; });
+    el('topMatches').textContent = s || 'No matches.';
+  }
+
+  async function infer(inputText){
+    if(!Object.keys(vocab).length) buildVocab();
+    var vec = tfidfVec(inputText);
+    var retrieval = topRetrieval(vec, cfg.topK);
+    var probs = await neuralPredict(vec);
+    var neuralTop = [];
+    if(probs){
+      neuralTop = probs.map(function(p,i){ return { index:i, prob:p, output:outputList[i] }; })
+        .sort(function(a,b){ return b.prob - a.prob; })
+        .slice(0,cfg.topK);
+    }
+    var bestNeural = neuralTop[0] || { prob:0, output:'I am not sure.', index:-1 };
+    var bestRetrieval = retrieval[0] || { cosine:0, output:'I am not sure.', input:'' };
+    var combined = {};
+    var chosen, path, confidence;
+
+    if(cfg.chatMode === 'model'){
+      chosen = { output:bestNeural.output, score:bestNeural.prob };
+      path = 'current-model-only';
+      confidence = bestNeural.prob;
+    }else{
+      if(probs){
+        probs.forEach(function(p,i){ combined[outputList[i]] = (combined[outputList[i]] || 0) + cfg.neuralWeight * p; });
+      }
+      if(cfg.retrievalOn){
+        retrieval.forEach(function(r,rank){
+          var weight = (1 - cfg.neuralWeight) * r.cosine * (1 / (rank + 1));
+          combined[r.output] = (combined[r.output] || 0) + weight;
+        });
+      }
+      var combinedTop = Object.keys(combined).map(function(out){ return { output:out, score:combined[out] }; })
+        .sort(function(a,b){ return b.score - a.score; });
+      chosen = combinedTop[0] || { output:bestNeural.output, score:bestNeural.prob };
+      path = 'hybrid';
+      confidence = chosen.score;
+      if(bestNeural.prob >= 0.88){ chosen = { output:bestNeural.output, score:bestNeural.prob }; path='neural-high-confidence'; confidence = bestNeural.prob; }
+      else if(cfg.retrievalOn && bestRetrieval.cosine >= 0.84){ chosen = { output:bestRetrieval.output, score:bestRetrieval.cosine }; path='retrieval-exact-ish'; confidence = bestRetrieval.cosine; }
+    }
+    if(cfg.confidenceGateOn && confidence < cfg.confidence){
+      chosen.output = "I’m not confident enough yet. Teach me the correct answer below, then retrain.";
+      path = 'low-confidence-abstain';
+    }else if(!cfg.confidenceGateOn && confidence < cfg.confidence){
+      path = path + '-low-confidence-allowed';
+    }
+    renderTopMatches(retrieval, neuralTop);
+    el('metricConf').textContent = confidence.toFixed(3);
+    el('metricCos').textContent = bestRetrieval.cosine.toFixed(3);
+    el('metricPath').textContent = path;
+    el('confFill').style.width = (clamp(confidence,0,1)*100).toFixed(1)+'%';
+    return { response:chosen.output, confidence:confidence, path:path, retrieval:bestRetrieval, neural:bestNeural };
+  }
+
+  function addMessage(who, text, extra){
+    var box = el('chatbox');
+    var div = document.createElement('div');
+    div.className = 'msg ' + (who === 'You' ? 'user' : who === 'Bot' ? 'bot' : 'sys');
+    div.innerHTML = '<span class="label"></span>';
+    div.querySelector('.label').textContent = who + ': ';
+    div.appendChild(document.createTextNode(text));
+    if(extra){ var e = document.createElement('div'); e.className='mini'; e.style.marginTop='8px'; e.textContent = extra; div.appendChild(e); }
+    box.appendChild(div); box.scrollTop = box.scrollHeight;
+  }
+
+  async function send(){
+    var msg = el('userInput').value.trim();
+    if(!msg || !activeModel) return;
+    addMessage('You', msg);
+    conversationHistory.push(msg);
+    while(conversationHistory.length > cfg.maxHistory) conversationHistory.shift();
+    el('userInput').value = '';
+    setStatus('statusReply','Thinking...');
+    var inputTxt = conversationHistory.join(' ' + SEP + ' ');
+    try{
+      var result = await infer(inputTxt);
+      var extra = cfg.explainOn ? ('confidence=' + result.confidence.toFixed(3) + ' | path=' + result.path + ' | nearest="' + result.retrieval.input + '"') : '';
+      addMessage('Bot', result.response, extra);
+      el('newInput').value = msg;
+      el('newOutput').value = result.response;
+    }catch(err){
+      addMessage('System', 'Inference error: ' + err.message);
+      log('Inference error: ' + err.stack);
+    }finally{
+      setStatus('statusReply','');
+    }
+  }
+
+  function evaluate(){
+    if(!activeModel){ alert('Train or load a model first.'); return; }
+    var correct = 0;
+    var pd = prepData();
+    for(var i=0;i<pd.X.length;i++){
+      var pred = tf.tidy(function(){
+        var x = tf.tensor2d([pd.X[i]], [1, pd.X[i].length]);
+        return activeModel.predict(x).argMax(-1).dataSync()[0];
+      });
+      if(pred === pd.Y[i]) correct++;
+    }
+    var acc = correct / Math.max(1, pd.X.length);
+    el('metricAcc').textContent = (acc*100).toFixed(1)+'%';
+    log('Self-evaluation: ' + correct + '/' + pd.X.length + ' = ' + (acc*100).toFixed(1) + '%. Use held-out data for a stricter estimate.');
+  }
+
+  function exportDataset(){
+    var b = new Blob([JSON.stringify(dataset,null,2)], { type:'application/json' });
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(b);
+    a.download = 'chatbot_dataset_v2.json';
+    a.click(); URL.revokeObjectURL(a.href);
+  }
+
+  async function importDataset(){
+    var f = el('fileDATA').files[0];
+    if(!f){ alert('Choose a dataset JSON file.'); return; }
+    try{
+      var data = JSON.parse(await f.text());
+      var incoming = extractPairsFromPayload(data);
+      if(!incoming.length) throw new Error('No valid examples found. Supported formats: {input, output} arrays, rawData, pairs, dataset, conversationalRawData, or user/bot speaker turns.');
+      dataset = cleanPairs(dataset.concat(incoming));
+      saveDatasetLocal(); buildVocab();
+      log('Imported ' + incoming.length + ' examples. Dataset now has ' + dataset.length + ' examples.');
+    }catch(err){ alert('Import failed: ' + err.message); log('Import failed: ' + err.message); }
+  }
+
+  function addExample(){
+    var input = el('newInput').value.trim();
+    var output = el('newOutput').value.trim();
+    if(!input || !output){ alert('Add both input and output.'); return; }
+    dataset = cleanPairs(dataset.concat([{ input:input, output:output }]));
+    saveDatasetLocal(); buildVocab();
+    log('Added teaching example: ' + input + ' => ' + output);
+    setStatus('statusTrain','Dataset changed. Retrain for the neural model to learn it. Retrieval can use it immediately.');
+  }
+
+  function cleanDatasetAction(){
+    var before = dataset.length;
+    dataset = cleanPairs(dataset);
+    saveDatasetLocal(); buildVocab();
+    log('Cleaned dataset. Removed ' + (before - dataset.length) + ' duplicate/invalid examples.');
+  }
+
+  function restoreStarter(){
+    if(!confirm('Replace local dataset with the starter dataset?')) return;
+    dataset = cleanPairs(starterPairs);
+    saveDatasetLocal(); buildVocab();
+    log('Starter dataset restored.');
+  }
+
+  function resetModel(){
+    if(largeModel){ largeModel.dispose(); largeModel = null; }
+    if(smallModel){ smallModel.dispose(); smallModel = null; }
+    activeModel = null;
+    el('btnSend').disabled = true;
+    el('btnDistill').disabled = true;
+    el('btnSave').disabled = true;
+    el('btnEval').disabled = true;
+    setStatus('statusTrain','Model reset.'); setStatus('statusDistill','Not distilled.');
+    updatePills(); log('Models disposed. Tensors live: ' + tf.memory().numTensors);
+  }
+
+  function syncControls(){
+    el('neuralWeight').value = cfg.neuralWeight; el('neuralWeightVal').textContent = cfg.neuralWeight.toFixed(2);
+    el('confidence').value = cfg.confidence; el('confidenceVal').textContent = cfg.confidence.toFixed(2);
+    el('topK').value = cfg.topK; el('topKVal').textContent = String(cfg.topK);
+    el('btnToggleRag').textContent = 'Retrieval: ' + (cfg.retrievalOn ? 'ON' : 'OFF');
+    el('btnToggleExplain').textContent = 'Explain: ' + (cfg.explainOn ? 'ON' : 'OFF');
+    el('btnToggleConfidenceGate').textContent = 'Confidence Gate: ' + (cfg.confidenceGateOn ? 'ON' : 'OFF');
+    el('btnToggleChatMode').textContent = 'Chat Mode: ' + (cfg.chatMode === 'model' ? 'Current Model' : 'Hybrid');
+  }
+
+  function bind(){
+    el('btnTrain').onclick = trainLarge;
+    el('btnDistill').onclick = distillSmall;
+    el('btnSave').onclick = saveDownloads;
+    el('btnSaveIdx').onclick = saveIndexedDB;
+    el('btnLoadIdx').onclick = loadIndexedDB;
+    el('btnLoadFiles').onclick = loadFiles;
+    el('btnSend').onclick = send;
+    el('btnClearChat').onclick = function(){ el('chatbox').innerHTML=''; conversationHistory=[]; };
+    el('btnEval').onclick = evaluate;
+    el('btnStop').onclick = function(){ stopRequested = true; log('Stop requested. Training will halt after current epoch.'); };
+    el('btnResetModel').onclick = resetModel;
+    el('btnExportData').onclick = exportDataset;
+    el('btnImportData').onclick = importDataset;
+    el('btnCleanData').onclick = cleanDatasetAction;
+    el('btnRestoreStarter').onclick = restoreStarter;
+    el('btnAddExample').onclick = addExample;
+    el('btnToggleRag').onclick = function(){ cfg.retrievalOn = !cfg.retrievalOn; syncControls(); };
+    el('btnToggleExplain').onclick = function(){ cfg.explainOn = !cfg.explainOn; syncControls(); };
+    el('btnToggleConfidenceGate').onclick = function(){ cfg.confidenceGateOn = !cfg.confidenceGateOn; syncControls(); log('Confidence Gate is now ' + (cfg.confidenceGateOn ? 'ON: low-confidence answers abstain.' : 'OFF: current model can answer even when confidence is low.')); };
+    el('btnToggleChatMode').onclick = function(){ cfg.chatMode = cfg.chatMode === 'model' ? 'hybrid' : 'model'; syncControls(); log('Chat mode switched to ' + (cfg.chatMode === 'model' ? 'Current Model Only.' : 'Hybrid scoring.')); };
+    el('neuralWeight').oninput = function(){ cfg.neuralWeight = parseFloat(this.value); syncControls(); };
+    el('confidence').oninput = function(){ cfg.confidence = parseFloat(this.value); syncControls(); };
+    el('topK').oninput = function(){ cfg.topK = parseInt(this.value,10); syncControls(); };
+    el('userInput').addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); send(); } });
+  }
+
+  async function boot(){
+    bind(); syncControls(); loadDatasetLocal(); buildVocab(); drawLoss(); await initBackend();
+    addMessage('System','Ready. Train a model, or import your larger dataset first. The retrieval layer can use new examples immediately after you add them.');
+    log('Boot complete. Import your original rawData as JSON to restore the full large training set.');
+  }
+
+  boot();
+})();
+</script>
+</body>
+</html>

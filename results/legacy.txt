@@ -1,0 +1,1 @@
+{'nIn': 180, 'nOut': 43, 'small': {'correctKind': True, 'probes': 47, 'exactVectors': 47, 'exactOutputs': 47}, 'large': {'correctKind': True, 'probes': 47, 'exactVectors': 47, 'exactOutputs': 47}, 'tensorDelta': 0}

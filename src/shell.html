@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="description" content="Lexi Studio. Train, distil and inspect a hybrid retrieval and neural chatbot in your browser.">
+<title>Lexi Studio · Chatbot research lab</title>
+<style>@@CSS@@</style>
+</head>
+<body>
+<div id="app">
+  <div id="shade" hidden></div>
+  <aside id="sidebar" aria-label="Workspace">
+    <div class="brand"><svg class="mark" viewBox="-20 -20 40 40" aria-hidden="true"></svg>Lexi Studio<button class="icon mobile" data-action="close" aria-label="Close navigation" data-icon="x"></button></div>
+    <nav id="nav" aria-label="Tools"></nav>
+    <div class="recents"><div class="row spread label">Recent chats<button class="icon" data-action="new" title="New chat" aria-label="New chat" data-icon="plus"></button></div><div id="recent"></div></div>
+    <div class="sidebase">
+      <button data-action="log" data-icon="terminal">System log</button>
+      <button data-action="guide" data-icon="circle-help">Quick guide</button>
+      <button class="runtime" data-action="runtime"><span class="runtimeIcon" data-icon="cpu"></span><span><b>Local runtime <i class="led"></i></b><span id="pillBackend">Starting…</span></span></button>
+    </div>
+  </aside>
+  <header>
+    <button id="collapse" class="icon" data-icon="panel-left" data-action="sidebar" aria-label="Toggle navigation" title="Toggle navigation"></button>
+    <h1 id="viewTitle">Playground</h1>
+    <div class="spacer"></div>
+    <button class="icon" id="theme" data-action="theme" title="Toggle colour theme" aria-label="Toggle colour theme" data-icon="moon"></button>
+    <button class="icon" id="tune" data-action="tune" data-icon="sliders-horizontal" title="Inference controls" aria-label="Inference controls"></button>
+    <div id="headerActions" class="row"></div>
+  </header>
+  <main id="main">
+    <section id="play" aria-label="Chat playground">
+      <div id="chatWrap">
+        <div id="chatbox" role="log" aria-label="Conversation" aria-live="polite"></div>
+        <div id="welcome">
+          <div class="art"><canvas id="knot" width="1080" height="630" aria-hidden="true"></canvas></div>
+          <h2>Chat with Lexi</h2>
+          <p>Test your model, explore responses, or teach Lexi something new.</p>
+          <div id="suggestions" class="row wrap"></div>
+        </div>
+        <div class="writeWrap">
+          <div id="statusReply" role="status"></div>
+          <div class="composer">
+            <textarea rows="2" id="userInput" placeholder="Message Lexi…" aria-label="Message Lexi" maxlength="8192"></textarea>
+            <div class="row">
+              <label id="modelPick" class="picker" title="Select active model"><span data-icon="layers-3"></span><span id="pillModel">Retrieval</span><span data-icon="chevron-down"></span><select id="whichModel" aria-label="Active model"></select></label>
+              <span class="vline"></span>
+              <button class="plain" data-action="teach" data-icon="plus">Teach</button>
+              <div class="spacer"></div>
+              <button class="icon primary" id="btnSend" data-icon="arrow-up" data-action="send" aria-label="Send message" title="Send message (Enter)"></button>
+            </div>
+          </div>
+          <div class="hint">Enter to send &nbsp; · &nbsp; Shift + Enter for a new line</div>
+        </div>
+      </div>
+      <aside id="inspector" aria-label="Inference controls">
+        <div class="row sectiontitle"><span data-icon="sliders-horizontal"></span><h2>Inference</h2><div class="spacer"></div>
+          <button class="icon" data-action="defaults" data-icon="rotate-ccw" title="Reset inference settings" aria-label="Reset inference settings"></button>
+          <button class="icon closeInspect" data-action="close" data-icon="x" aria-label="Close inference controls"></button>
+        </div>
+        <div id="controls"></div>
+        <div class="insight" id="insight"></div>
+      </aside>
+    </section>
+    <div id="page" hidden></div>
+  </main>
+</div>
+<dialog id="dialog" aria-labelledby="dialogtitle"></dialog>
+<div id="toast" role="status" aria-live="polite" hidden></div>
+<script id="licenses" type="text/plain">@@LICENSES@@</script>
+<script>@@TF@@</script>
+<script type="application/json" id="starter">@@MODEL@@</script>
+<script>
+'use strict';
+@@CODE@@
+</script>
+</body>
+</html>

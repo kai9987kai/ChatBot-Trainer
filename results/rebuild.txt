@@ -1,0 +1,13 @@
+TensorFlow.js 4.13.0 cpu features 180 classes 43
+
+============================
+Hi, looks like you are running TensorFlow.js in Node.js. To speed things up dramatically, install our node backend, visit https://github.com/tensorflow/tfjs-node for more details. 
+============================
+Teacher
+{"params":167659,"epochs":55,"bestEpoch":53,"trainHits":43,"trainCount":43,"valHits":null,"valCount":0,"minimumTrainingTopScore":0.9999752044677734}
+Student
+{"params":24139,"epochs":65,"bestEpoch":65,"trainHits":43,"trainCount":43,"valHits":null,"valCount":0,"minimumTrainingTopScore":0.9666138887405396}
+Round-trip predictions identical. SOURCE_DATE_EPOCH=1798717169
+Weight SHA-256 d5002b56bbb6d0e5245fb1c8909c402ee91928f42357ac5a6ccf641602019e10
+Bundle SHA-256 3c93efd6e9dcb598541b3c14fb273fd71a67b23b08dc90cabe7b14409fe76e96
+Reproduced identical starter bytes

@@ -1,0 +1,5 @@
+Development probes {'Neural': {'correct': 13, 'accuracy': 0.5909090909090909, 'abstained': 0, 'coverage': 1}, 'Retrieval': {'correct': 22, 'accuracy': 1, 'abstained': 4, 'coverage': 0.8181818181818182}, 'Hybrid': {'correct': 22, 'accuracy': 1, 'abstained': 4, 'coverage': 0.8181818181818182}}
+PASS 43/43 on all three self-checks
+PASS teaching, escaping, gate, retry, modes, context, explanations, history, transcript
+PASS search, edit, invalid import, merge, conflict review, deduplication, undo, export, restore
+PASS layout across six widths, light and dark, no external requests or uncaught errors

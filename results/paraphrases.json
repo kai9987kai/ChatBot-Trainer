@@ -1,0 +1,1738 @@
+{
+  "suite": "custom",
+  "model": "Lexi Small",
+  "createdAt": "2026-12-31T11:50:12.649Z",
+  "modelCreatedAt": "2026-12-31T11:39:29.000Z",
+  "elapsedMs": 493.9000000001397,
+  "options": {
+    "neuralWeight": 0.65,
+    "confidence": 0.35,
+    "topK": 5,
+    "confidenceGateOn": true,
+    "retrievalOn": true,
+    "explainOn": true,
+    "chatMode": "hybrid",
+    "maxHistory": 3,
+    "fuzzy": true,
+    "joinHistory": false
+  },
+  "overlap": {
+    "train": 0,
+    "live": 0
+  },
+  "summary": {
+    "Neural": {
+      "correct": 26,
+      "accuracy": 0.6046511627906976,
+      "abstained": 0,
+      "coverage": 1
+    },
+    "Retrieval": {
+      "correct": 15,
+      "accuracy": 0.3488372093023256,
+      "abstained": 28,
+      "coverage": 0.3488372093023256
+    },
+    "Hybrid": {
+      "correct": 17,
+      "accuracy": 0.3953488372093023,
+      "abstained": 25,
+      "coverage": 0.4186046511627907
+    }
+  },
+  "thresholdSweep": {
+    "Neural": [
+      {
+        "threshold": 0,
+        "answered": 43,
+        "correct": 26,
+        "abstained": 0,
+        "coverage": 1,
+        "accuracy": 0.6046511627906976,
+        "answerAccuracy": 0.6046511627906976
+      },
+      {
+        "threshold": 0.05,
+        "answered": 43,
+        "correct": 26,
+        "abstained": 0,
+        "coverage": 1,
+        "accuracy": 0.6046511627906976,
+        "answerAccuracy": 0.6046511627906976
+      },
+      {
+        "threshold": 0.1,
+        "answered": 42,
+        "correct": 26,
+        "abstained": 1,
+        "coverage": 0.9767441860465116,
+        "accuracy": 0.6046511627906976,
+        "answerAccuracy": 0.6190476190476191
+      },
+      {
+        "threshold": 0.15,
+        "answered": 38,
+        "correct": 25,
+        "abstained": 5,
+        "coverage": 0.8837209302325582,
+        "accuracy": 0.5813953488372093,
+        "answerAccuracy": 0.6578947368421053
+      },
+      {
+        "threshold": 0.2,
+        "answered": 33,
+        "correct": 22,
+        "abstained": 10,
+        "coverage": 0.7674418604651163,
+        "accuracy": 0.5116279069767442,
+        "answerAccuracy": 0.6666666666666666
+      },
+      {
+        "threshold": 0.25,
+        "answered": 29,
+        "correct": 22,
+        "abstained": 14,
+        "coverage": 0.6744186046511628,
+        "accuracy": 0.5116279069767442,
+        "answerAccuracy": 0.7586206896551724
+      },
+      {
+        "threshold": 0.3,
+        "answered": 28,
+        "correct": 22,
+        "abstained": 15,
+        "coverage": 0.6511627906976745,
+        "accuracy": 0.5116279069767442,
+        "answerAccuracy": 0.7857142857142857
+      },
+      {
+        "threshold": 0.35,
+        "answered": 23,
+        "correct": 19,
+        "abstained": 20,
+        "coverage": 0.5348837209302325,
+        "accuracy": 0.4418604651162791,
+        "answerAccuracy": 0.8260869565217391
+      },
+      {
+        "threshold": 0.4,
+        "answered": 20,
+        "correct": 18,
+        "abstained": 23,
+        "coverage": 0.46511627906976744,
+        "accuracy": 0.4186046511627907,
+        "answerAccuracy": 0.9
+      },
+      {
+        "threshold": 0.45,
+        "answered": 19,
+        "correct": 17,
+        "abstained": 24,
+        "coverage": 0.4418604651162791,
+        "accuracy": 0.3953488372093023,
+        "answerAccuracy": 0.8947368421052632
+      },
+      {
+        "threshold": 0.5,
+        "answered": 19,
+        "correct": 17,
+        "abstained": 24,
+        "coverage": 0.4418604651162791,
+        "accuracy": 0.3953488372093023,
+        "answerAccuracy": 0.8947368421052632
+      },
+      {
+        "threshold": 0.55,
+        "answered": 16,
+        "correct": 15,
+        "abstained": 27,
+        "coverage": 0.37209302325581395,
+        "accuracy": 0.3488372093023256,
+        "answerAccuracy": 0.9375
+      },
+      {
+        "threshold": 0.6,
+        "answered": 15,
+        "correct": 14,
+        "abstained": 28,
+        "coverage": 0.3488372093023256,
+        "accuracy": 0.32558139534883723,
+        "answerAccuracy": 0.9333333333333333
+      },
+      {
+        "threshold": 0.65,
+        "answered": 13,
+        "correct": 13,
+        "abstained": 30,
+        "coverage": 0.3023255813953488,
+        "accuracy": 0.3023255813953488,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.7,
+        "answered": 12,
+        "correct": 12,
+        "abstained": 31,
+        "coverage": 0.27906976744186046,
+        "accuracy": 0.27906976744186046,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.75,
+        "answered": 10,
+        "correct": 10,
+        "abstained": 33,
+        "coverage": 0.23255813953488372,
+        "accuracy": 0.23255813953488372,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.8,
+        "answered": 8,
+        "correct": 8,
+        "abstained": 35,
+        "coverage": 0.18604651162790697,
+        "accuracy": 0.18604651162790697,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.85,
+        "answered": 8,
+        "correct": 8,
+        "abstained": 35,
+        "coverage": 0.18604651162790697,
+        "accuracy": 0.18604651162790697,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.9,
+        "answered": 7,
+        "correct": 7,
+        "abstained": 36,
+        "coverage": 0.16279069767441862,
+        "accuracy": 0.16279069767441862,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.95,
+        "answered": 5,
+        "correct": 5,
+        "abstained": 38,
+        "coverage": 0.11627906976744186,
+        "accuracy": 0.11627906976744186,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 1,
+        "answered": 0,
+        "correct": 0,
+        "abstained": 43,
+        "coverage": 0,
+        "accuracy": 0,
+        "answerAccuracy": null
+      }
+    ],
+    "Retrieval": [
+      {
+        "threshold": 0,
+        "answered": 43,
+        "correct": 34,
+        "abstained": 0,
+        "coverage": 1,
+        "accuracy": 0.7906976744186046,
+        "answerAccuracy": 0.7906976744186046
+      },
+      {
+        "threshold": 0.05,
+        "answered": 43,
+        "correct": 34,
+        "abstained": 0,
+        "coverage": 1,
+        "accuracy": 0.7906976744186046,
+        "answerAccuracy": 0.7906976744186046
+      },
+      {
+        "threshold": 0.1,
+        "answered": 42,
+        "correct": 34,
+        "abstained": 1,
+        "coverage": 0.9767441860465116,
+        "accuracy": 0.7906976744186046,
+        "answerAccuracy": 0.8095238095238095
+      },
+      {
+        "threshold": 0.15,
+        "answered": 35,
+        "correct": 32,
+        "abstained": 8,
+        "coverage": 0.813953488372093,
+        "accuracy": 0.7441860465116279,
+        "answerAccuracy": 0.9142857142857143
+      },
+      {
+        "threshold": 0.2,
+        "answered": 30,
+        "correct": 29,
+        "abstained": 13,
+        "coverage": 0.6976744186046512,
+        "accuracy": 0.6744186046511628,
+        "answerAccuracy": 0.9666666666666667
+      },
+      {
+        "threshold": 0.25,
+        "answered": 22,
+        "correct": 22,
+        "abstained": 21,
+        "coverage": 0.5116279069767442,
+        "accuracy": 0.5116279069767442,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.3,
+        "answered": 21,
+        "correct": 21,
+        "abstained": 22,
+        "coverage": 0.4883720930232558,
+        "accuracy": 0.4883720930232558,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.35,
+        "answered": 15,
+        "correct": 15,
+        "abstained": 28,
+        "coverage": 0.3488372093023256,
+        "accuracy": 0.3488372093023256,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.4,
+        "answered": 11,
+        "correct": 11,
+        "abstained": 32,
+        "coverage": 0.2558139534883721,
+        "accuracy": 0.2558139534883721,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.45,
+        "answered": 4,
+        "correct": 4,
+        "abstained": 39,
+        "coverage": 0.09302325581395349,
+        "accuracy": 0.09302325581395349,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.5,
+        "answered": 3,
+        "correct": 3,
+        "abstained": 40,
+        "coverage": 0.06976744186046512,
+        "accuracy": 0.06976744186046512,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.55,
+        "answered": 2,
+        "correct": 2,
+        "abstained": 41,
+        "coverage": 0.046511627906976744,
+        "accuracy": 0.046511627906976744,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.6,
+        "answered": 1,
+        "correct": 1,
+        "abstained": 42,
+        "coverage": 0.023255813953488372,
+        "accuracy": 0.023255813953488372,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.65,
+        "answered": 1,
+        "correct": 1,
+        "abstained": 42,
+        "coverage": 0.023255813953488372,
+        "accuracy": 0.023255813953488372,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.7,
+        "answered": 1,
+        "correct": 1,
+        "abstained": 42,
+        "coverage": 0.023255813953488372,
+        "accuracy": 0.023255813953488372,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.75,
+        "answered": 1,
+        "correct": 1,
+        "abstained": 42,
+        "coverage": 0.023255813953488372,
+        "accuracy": 0.023255813953488372,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.8,
+        "answered": 0,
+        "correct": 0,
+        "abstained": 43,
+        "coverage": 0,
+        "accuracy": 0,
+        "answerAccuracy": null
+      },
+      {
+        "threshold": 0.85,
+        "answered": 0,
+        "correct": 0,
+        "abstained": 43,
+        "coverage": 0,
+        "accuracy": 0,
+        "answerAccuracy": null
+      },
+      {
+        "threshold": 0.9,
+        "answered": 0,
+        "correct": 0,
+        "abstained": 43,
+        "coverage": 0,
+        "accuracy": 0,
+        "answerAccuracy": null
+      },
+      {
+        "threshold": 0.95,
+        "answered": 0,
+        "correct": 0,
+        "abstained": 43,
+        "coverage": 0,
+        "accuracy": 0,
+        "answerAccuracy": null
+      },
+      {
+        "threshold": 1,
+        "answered": 0,
+        "correct": 0,
+        "abstained": 43,
+        "coverage": 0,
+        "accuracy": 0,
+        "answerAccuracy": null
+      }
+    ],
+    "Hybrid": [
+      {
+        "threshold": 0,
+        "answered": 43,
+        "correct": 29,
+        "abstained": 0,
+        "coverage": 1,
+        "accuracy": 0.6744186046511628,
+        "answerAccuracy": 0.6744186046511628
+      },
+      {
+        "threshold": 0.05,
+        "answered": 43,
+        "correct": 29,
+        "abstained": 0,
+        "coverage": 1,
+        "accuracy": 0.6744186046511628,
+        "answerAccuracy": 0.6744186046511628
+      },
+      {
+        "threshold": 0.1,
+        "answered": 41,
+        "correct": 29,
+        "abstained": 2,
+        "coverage": 0.9534883720930233,
+        "accuracy": 0.6744186046511628,
+        "answerAccuracy": 0.7073170731707317
+      },
+      {
+        "threshold": 0.15,
+        "answered": 30,
+        "correct": 26,
+        "abstained": 13,
+        "coverage": 0.6976744186046512,
+        "accuracy": 0.6046511627906976,
+        "answerAccuracy": 0.8666666666666667
+      },
+      {
+        "threshold": 0.2,
+        "answered": 26,
+        "correct": 23,
+        "abstained": 17,
+        "coverage": 0.6046511627906976,
+        "accuracy": 0.5348837209302325,
+        "answerAccuracy": 0.8846153846153846
+      },
+      {
+        "threshold": 0.25,
+        "answered": 21,
+        "correct": 20,
+        "abstained": 22,
+        "coverage": 0.4883720930232558,
+        "accuracy": 0.46511627906976744,
+        "answerAccuracy": 0.9523809523809523
+      },
+      {
+        "threshold": 0.3,
+        "answered": 19,
+        "correct": 18,
+        "abstained": 24,
+        "coverage": 0.4418604651162791,
+        "accuracy": 0.4186046511627907,
+        "answerAccuracy": 0.9473684210526315
+      },
+      {
+        "threshold": 0.35,
+        "answered": 18,
+        "correct": 17,
+        "abstained": 25,
+        "coverage": 0.4186046511627907,
+        "accuracy": 0.3953488372093023,
+        "answerAccuracy": 0.9444444444444444
+      },
+      {
+        "threshold": 0.4,
+        "answered": 16,
+        "correct": 15,
+        "abstained": 27,
+        "coverage": 0.37209302325581395,
+        "accuracy": 0.3488372093023256,
+        "answerAccuracy": 0.9375
+      },
+      {
+        "threshold": 0.45,
+        "answered": 15,
+        "correct": 15,
+        "abstained": 28,
+        "coverage": 0.3488372093023256,
+        "accuracy": 0.3488372093023256,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.5,
+        "answered": 13,
+        "correct": 13,
+        "abstained": 30,
+        "coverage": 0.3023255813953488,
+        "accuracy": 0.3023255813953488,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.55,
+        "answered": 11,
+        "correct": 11,
+        "abstained": 32,
+        "coverage": 0.2558139534883721,
+        "accuracy": 0.2558139534883721,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.6,
+        "answered": 10,
+        "correct": 10,
+        "abstained": 33,
+        "coverage": 0.23255813953488372,
+        "accuracy": 0.23255813953488372,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.65,
+        "answered": 9,
+        "correct": 9,
+        "abstained": 34,
+        "coverage": 0.20930232558139536,
+        "accuracy": 0.20930232558139536,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.7,
+        "answered": 8,
+        "correct": 8,
+        "abstained": 35,
+        "coverage": 0.18604651162790697,
+        "accuracy": 0.18604651162790697,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.75,
+        "answered": 7,
+        "correct": 7,
+        "abstained": 36,
+        "coverage": 0.16279069767441862,
+        "accuracy": 0.16279069767441862,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.8,
+        "answered": 7,
+        "correct": 7,
+        "abstained": 36,
+        "coverage": 0.16279069767441862,
+        "accuracy": 0.16279069767441862,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.85,
+        "answered": 7,
+        "correct": 7,
+        "abstained": 36,
+        "coverage": 0.16279069767441862,
+        "accuracy": 0.16279069767441862,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.9,
+        "answered": 7,
+        "correct": 7,
+        "abstained": 36,
+        "coverage": 0.16279069767441862,
+        "accuracy": 0.16279069767441862,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 0.95,
+        "answered": 5,
+        "correct": 5,
+        "abstained": 38,
+        "coverage": 0.11627906976744186,
+        "accuracy": 0.11627906976744186,
+        "answerAccuracy": 1
+      },
+      {
+        "threshold": 1,
+        "answered": 0,
+        "correct": 0,
+        "abstained": 43,
+        "coverage": 0,
+        "accuracy": 0,
+        "answerAccuracy": null
+      }
+    ]
+  },
+  "rows": [
+    {
+      "i": 0,
+      "input": "Hello, is anyone online?",
+      "expected": "Hi there! How can I help you today?",
+      "Neural": {
+        "answer": "Hi there! How can I help you today?",
+        "candidate": "Hi there! How can I help you today?",
+        "score": 0.9598821401596069,
+        "correct": true,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": "Hi there! How can I help you today?",
+        "candidate": "Hi there! How can I help you today?",
+        "score": 0.4037319792748536,
+        "correct": true,
+        "path": "Retrieval"
+      },
+      "Hybrid": {
+        "answer": "Hi there! How can I help you today?",
+        "candidate": "Hi there! How can I help you today?",
+        "score": 0.9598821401596069,
+        "correct": true,
+        "path": "Neural"
+      }
+    },
+    {
+      "i": 1,
+      "input": "Hi there, nice to meet you!",
+      "expected": "Hello! Great to connect. What are you working on?",
+      "Neural": {
+        "answer": "Hello! Great to connect. What are you working on?",
+        "candidate": "Hello! Great to connect. What are you working on?",
+        "score": 0.9495571255683899,
+        "correct": true,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": "Hello! Great to connect. What are you working on?",
+        "candidate": "Hello! Great to connect. What are you working on?",
+        "score": 0.4154144457299544,
+        "correct": true,
+        "path": "Retrieval"
+      },
+      "Hybrid": {
+        "answer": "Hello! Great to connect. What are you working on?",
+        "candidate": "Hello! Great to connect. What are you working on?",
+        "score": 0.9495571255683899,
+        "correct": true,
+        "path": "Neural"
+      }
+    },
+    {
+      "i": 2,
+      "input": "Hey, what's up?",
+      "expected": "Hey! How’s your day going?",
+      "Neural": {
+        "answer": "Hey! How’s your day going?",
+        "candidate": "Hey! How’s your day going?",
+        "score": 0.9828870892524719,
+        "correct": true,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": "Hey! How’s your day going?",
+        "candidate": "Hey! How’s your day going?",
+        "score": 0.41654937290382216,
+        "correct": true,
+        "path": "Retrieval"
+      },
+      "Hybrid": {
+        "answer": "Hey! How’s your day going?",
+        "candidate": "Hey! How’s your day going?",
+        "score": 0.9828870892524719,
+        "correct": true,
+        "path": "Neural"
+      }
+    },
+    {
+      "i": 3,
+      "input": "How are you doing today?",
+      "expected": "I'm functioning normally and ready to help. How are you?",
+      "Neural": {
+        "answer": "I'm functioning normally and ready to help. How are you?",
+        "candidate": "I'm functioning normally and ready to help. How are you?",
+        "score": 0.9788022041320801,
+        "correct": true,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": "I'm functioning normally and ready to help. How are you?",
+        "candidate": "I'm functioning normally and ready to help. How are you?",
+        "score": 0.564343191031469,
+        "correct": true,
+        "path": "Retrieval"
+      },
+      "Hybrid": {
+        "answer": "I'm functioning normally and ready to help. How are you?",
+        "candidate": "I'm functioning normally and ready to help. How are you?",
+        "score": 0.9788022041320801,
+        "correct": true,
+        "path": "Neural"
+      }
+    },
+    {
+      "i": 4,
+      "input": "What should I call you?",
+      "expected": "I am Lexi, a browser-trained TensorFlow.js chatbot.",
+      "Neural": {
+        "answer": "Glad I could help.",
+        "candidate": "Glad I could help.",
+        "score": 0.2009594887495041,
+        "correct": false,
+        "path": "Neural · low"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "I'm functioning normally and ready to help. How are you?",
+        "score": 0.15696509244111162,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "Glad I could help.",
+        "score": 0.1560777784950719,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 5,
+      "input": "Can you put TF-IDF into plain English for me?",
+      "expected": "TF-IDF scores words by how important they are in one document compared with the whole dataset.",
+      "Neural": {
+        "answer": "I can learn new examples when you add them to the dataset and retrain or save them locally.",
+        "candidate": "I can learn new examples when you add them to the dataset and retrain or save them locally.",
+        "score": 0.09981750696897507,
+        "correct": false,
+        "path": "Neural · low"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "TF-IDF scores words by how important they are in one document compared with the whole dataset.",
+        "score": 0.22940150916401694,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "TF-IDF scores words by how important they are in one document compared with the whole dataset.",
+        "score": 0.13101512138484372,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 6,
+      "input": "In text processing, why would you stem words before matching them?",
+      "expected": "Stemming reduces related words to a simpler root form so matching becomes more robust.",
+      "Neural": {
+        "answer": "Prepare tensors, define a model, compile it, then call model.fit with training data.",
+        "candidate": "Prepare tensors, define a model, compile it, then call model.fit with training data.",
+        "score": 0.20577381551265717,
+        "correct": false,
+        "path": "Neural · low"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "Bag-of-words represents text by token counts and ignores most grammar and order.",
+        "score": 0.14457899243004313,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "Prepare tensors, define a model, compile it, then call model.fit with training data.",
+        "score": 0.13375298008322717,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 7,
+      "input": "I keep seeing the term n-gram in NLP. What's an example?",
+      "expected": "N-grams are token groups such as single words, pairs of words, or longer phrases.",
+      "Neural": {
+        "answer": "Prepare tensors, define a model, compile it, then call model.fit with training data.",
+        "candidate": "Prepare tensors, define a model, compile it, then call model.fit with training data.",
+        "score": 0.20974943041801453,
+        "correct": false,
+        "path": "Neural · low"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "Deep learning uses neural networks with many layers to learn patterns from data.",
+        "score": 0.14081891354967313,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "Prepare tensors, define a model, compile it, then call model.fit with training data.",
+        "score": 0.13633712977170945,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 8,
+      "input": "How does transfer learning make use of a pretrained model?",
+      "expected": "Transfer learning reuses knowledge from one model or task to improve another related task.",
+      "Neural": {
+        "answer": "Transfer learning reuses knowledge from one model or task to improve another related task.",
+        "candidate": "Transfer learning reuses knowledge from one model or task to improve another related task.",
+        "score": 0.34500840306282043,
+        "correct": true,
+        "path": "Neural · low"
+      },
+      "Retrieval": {
+        "answer": "Transfer learning reuses knowledge from one model or task to improve another related task.",
+        "candidate": "Transfer learning reuses knowledge from one model or task to improve another related task.",
+        "score": 0.38955922692300676,
+        "correct": true,
+        "path": "Retrieval"
+      },
+      "Hybrid": {
+        "answer": "Transfer learning reuses knowledge from one model or task to improve another related task.",
+        "candidate": "Transfer learning reuses knowledge from one model or task to improve another related task.",
+        "score": 0.3606011914138857,
+        "correct": true,
+        "path": "Hybrid"
+      }
+    },
+    {
+      "i": 9,
+      "input": "What's the idea behind knowledge distillation in AI?",
+      "expected": "Knowledge distillation trains a smaller student model to imitate a larger teacher model.",
+      "Neural": {
+        "answer": "Knowledge distillation trains a smaller student model to imitate a larger teacher model.",
+        "candidate": "Knowledge distillation trains a smaller student model to imitate a larger teacher model.",
+        "score": 0.19521375000476837,
+        "correct": true,
+        "path": "Neural · low"
+      },
+      "Retrieval": {
+        "answer": "Knowledge distillation trains a smaller student model to imitate a larger teacher model.",
+        "candidate": "Knowledge distillation trains a smaller student model to imitate a larger teacher model.",
+        "score": 0.36930790604252767,
+        "correct": true,
+        "path": "Retrieval"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "Knowledge distillation trains a smaller student model to imitate a larger teacher model.",
+        "score": 0.25614670461798417,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 10,
+      "input": "Walk me through training a model with TensorFlow.js.",
+      "expected": "Prepare tensors, define a model, compile it, then call model.fit with training data.",
+      "Neural": {
+        "answer": "Prepare tensors, define a model, compile it, then call model.fit with training data.",
+        "candidate": "Prepare tensors, define a model, compile it, then call model.fit with training data.",
+        "score": 0.1990717500448227,
+        "correct": true,
+        "path": "Neural · low"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "Prepare tensors, define a model, compile it, then call model.fit with training data.",
+        "score": 0.19151172074727899,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "Prepare tensors, define a model, compile it, then call model.fit with training data.",
+        "score": 0.19151172074727899,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 11,
+      "input": "What makes deep learning deep?",
+      "expected": "Deep learning uses neural networks with many layers to learn patterns from data.",
+      "Neural": {
+        "answer": "Deep learning uses neural networks with many layers to learn patterns from data.",
+        "candidate": "Deep learning uses neural networks with many layers to learn patterns from data.",
+        "score": 0.9591496586799622,
+        "correct": true,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": "Deep learning uses neural networks with many layers to learn patterns from data.",
+        "candidate": "Deep learning uses neural networks with many layers to learn patterns from data.",
+        "score": 0.7552449939803915,
+        "correct": true,
+        "path": "Retrieval"
+      },
+      "Hybrid": {
+        "answer": "Deep learning uses neural networks with many layers to learn patterns from data.",
+        "candidate": "Deep learning uses neural networks with many layers to learn patterns from data.",
+        "score": 0.9591496586799622,
+        "correct": true,
+        "path": "Neural"
+      }
+    },
+    {
+      "i": 12,
+      "input": "Does a bag-of-words representation keep track of word order?",
+      "expected": "Bag-of-words represents text by token counts and ignores most grammar and order.",
+      "Neural": {
+        "answer": "Bag-of-words represents text by token counts and ignores most grammar and order.",
+        "candidate": "Bag-of-words represents text by token counts and ignores most grammar and order.",
+        "score": 0.37396910786628723,
+        "correct": true,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "Bag-of-words represents text by token counts and ignores most grammar and order.",
+        "score": 0.3243058011002114,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": "Bag-of-words represents text by token counts and ignores most grammar and order.",
+        "candidate": "Bag-of-words represents text by token counts and ignores most grammar and order.",
+        "score": 0.3565869504981607,
+        "correct": true,
+        "path": "Hybrid"
+      }
+    },
+    {
+      "i": 13,
+      "input": "How do word embeddings capture similarity in meaning?",
+      "expected": "Word embeddings represent words or sentences as vectors where similar meanings are near each other.",
+      "Neural": {
+        "answer": "Word embeddings represent words or sentences as vectors where similar meanings are near each other.",
+        "candidate": "Word embeddings represent words or sentences as vectors where similar meanings are near each other.",
+        "score": 0.5597519874572754,
+        "correct": true,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": "Word embeddings represent words or sentences as vectors where similar meanings are near each other.",
+        "candidate": "Word embeddings represent words or sentences as vectors where similar meanings are near each other.",
+        "score": 0.41637862351952964,
+        "correct": true,
+        "path": "Retrieval"
+      },
+      "Hybrid": {
+        "answer": "Word embeddings represent words or sentences as vectors where similar meanings are near each other.",
+        "candidate": "Word embeddings represent words or sentences as vectors where similar meanings are near each other.",
+        "score": 0.5095713100790644,
+        "correct": true,
+        "path": "Hybrid"
+      }
+    },
+    {
+      "i": 14,
+      "input": "How does a transformer model pick up context in a sentence?",
+      "expected": "Transformers use attention to compare parts of an input sequence and model context effectively.",
+      "Neural": {
+        "answer": "Prepare tensors, define a model, compile it, then call model.fit with training data.",
+        "candidate": "Prepare tensors, define a model, compile it, then call model.fit with training data.",
+        "score": 0.5398097038269043,
+        "correct": false,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "Prepare tensors, define a model, compile it, then call model.fit with training data.",
+        "score": 0.23205738555999628,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "Prepare tensors, define a model, compile it, then call model.fit with training data.",
+        "score": 0.23205738555999628,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 15,
+      "input": "How does retrieval-augmented generation work?",
+      "expected": "Retrieval-augmented generation first finds relevant information, then uses it to ground the answer.",
+      "Neural": {
+        "answer": "Check return statements, variable names, async timing, and whether the value exists before using it.",
+        "candidate": "Check return statements, variable names, async timing, and whether the value exists before using it.",
+        "score": 0.39799588918685913,
+        "correct": false,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "A neural network is a layered mathematical model that learns patterns by adjusting connection weights.",
+        "score": 0.10289821082764475,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "Check return statements, variable names, async timing, and whether the value exists before using it.",
+        "score": 0.10289821082764475,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 16,
+      "input": "Any tips for making my chatbot more reliable?",
+      "expected": "Add more diverse examples, use validation metrics, add retrieval fallback, and save metadata with the model.",
+      "Neural": {
+        "answer": "The model may be matching surface tokens instead of meaning. Add a corrected training example and retrain.",
+        "candidate": "The model may be matching surface tokens instead of meaning. Add a corrected training example and retrain.",
+        "score": 0.3355737328529358,
+        "correct": false,
+        "path": "Neural · low"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "Add more diverse examples, use validation metrics, add retrieval fallback, and save metadata with the model.",
+        "score": 0.12583040895597186,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "Add more diverse examples, use validation metrics, add retrieval fallback, and save metadata with the model.",
+        "score": 0.12583040895597186,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 17,
+      "input": "Thanks a bunch!",
+      "expected": "You’re welcome!",
+      "Neural": {
+        "answer": "You’re welcome!",
+        "candidate": "You’re welcome!",
+        "score": 0.9089187979698181,
+        "correct": true,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": "You’re welcome!",
+        "candidate": "You’re welcome!",
+        "score": 0.5043469453366837,
+        "correct": true,
+        "path": "Retrieval"
+      },
+      "Hybrid": {
+        "answer": "You’re welcome!",
+        "candidate": "You’re welcome!",
+        "score": 0.9089187979698181,
+        "correct": true,
+        "path": "Neural"
+      }
+    },
+    {
+      "i": 18,
+      "input": "Thank you for sorting that out.",
+      "expected": "Glad I could help.",
+      "Neural": {
+        "answer": "Glad I could help.",
+        "candidate": "Glad I could help.",
+        "score": 0.9666531085968018,
+        "correct": true,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": "Glad I could help.",
+        "candidate": "Glad I could help.",
+        "score": 0.4413478740291678,
+        "correct": true,
+        "path": "Retrieval"
+      },
+      "Hybrid": {
+        "answer": "Glad I could help.",
+        "candidate": "Glad I could help.",
+        "score": 0.9666531085968018,
+        "correct": true,
+        "path": "Neural"
+      }
+    },
+    {
+      "i": 19,
+      "input": "Time for me to go. Bye for now!",
+      "expected": "Goodbye! Come back whenever you want to improve the model.",
+      "Neural": {
+        "answer": "Goodbye! Come back whenever you want to improve the model.",
+        "candidate": "Goodbye! Come back whenever you want to improve the model.",
+        "score": 0.7301465272903442,
+        "correct": true,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "Goodbye! Come back whenever you want to improve the model.",
+        "score": 0.24940228020535024,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "Goodbye! Come back whenever you want to improve the model.",
+        "score": 0.24940228020535024,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 20,
+      "input": "Got a funny joke about AI?",
+      "expected": "Why did the neural network cross the road? To reduce the loss on the other side.",
+      "Neural": {
+        "answer": "Why did the neural network cross the road? To reduce the loss on the other side.",
+        "candidate": "Why did the neural network cross the road? To reduce the loss on the other side.",
+        "score": 0.6550406813621521,
+        "correct": true,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "Why did the neural network cross the road? To reduce the loss on the other side.",
+        "score": 0.21437307858132135,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "Why did the neural network cross the road? To reduce the loss on the other side.",
+        "score": 0.21437307858132135,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 21,
+      "input": "Why does the bot keep giving me the wrong reply?",
+      "expected": "The model may be matching surface tokens instead of meaning. Add a corrected training example and retrain.",
+      "Neural": {
+        "answer": "The capital of France is Paris.",
+        "candidate": "The capital of France is Paris.",
+        "score": 0.16858819127082825,
+        "correct": false,
+        "path": "Neural · low"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "The model may be matching surface tokens instead of meaning. Add a corrected training example and retrain.",
+        "score": 0.20215136789916052,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "The capital of France is Paris.",
+        "score": 0.11917802695474007,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 22,
+      "input": "Can I teach you something new during this chat?",
+      "expected": "I can learn new examples when you add them to the dataset and retrain or save them locally.",
+      "Neural": {
+        "answer": "Add more diverse examples, use validation metrics, add retrieval fallback, and save metadata with the model.",
+        "candidate": "Add more diverse examples, use validation metrics, add retrieval fallback, and save metadata with the model.",
+        "score": 0.3117679953575134,
+        "correct": false,
+        "path": "Neural · low"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "I can learn new examples when you add them to the dataset and retrain or save them locally.",
+        "score": 0.3364593943070875,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "Add more diverse examples, use validation metrics, add retrieval fallback, and save metadata with the model.",
+        "score": 0.23637431370100054,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 23,
+      "input": "What kinds of questions do you struggle with?",
+      "expected": "I am a small browser chatbot, so I rely on local examples and may fail on topics outside the dataset.",
+      "Neural": {
+        "answer": "Glad I could help.",
+        "candidate": "Glad I could help.",
+        "score": 0.14159995317459106,
+        "correct": false,
+        "path": "Neural · low"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "I am a small browser chatbot, so I rely on local examples and may fail on topics outside the dataset.",
+        "score": 0.1470238132551672,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "Glad I could help.",
+        "score": 0.09913107419923274,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 24,
+      "input": "How does gradient descent help a model learn?",
+      "expected": "Gradient descent updates model weights in the direction that reduces the loss function.",
+      "Neural": {
+        "answer": "Gradient descent updates model weights in the direction that reduces the loss function.",
+        "candidate": "Gradient descent updates model weights in the direction that reduces the loss function.",
+        "score": 0.7565207481384277,
+        "correct": true,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": "Gradient descent updates model weights in the direction that reduces the loss function.",
+        "candidate": "Gradient descent updates model weights in the direction that reduces the loss function.",
+        "score": 0.43335472217643867,
+        "correct": true,
+        "path": "Retrieval"
+      },
+      "Hybrid": {
+        "answer": "Gradient descent updates model weights in the direction that reduces the loss function.",
+        "candidate": "Gradient descent updates model weights in the direction that reduces the loss function.",
+        "score": 0.6434126390517316,
+        "correct": true,
+        "path": "Hybrid"
+      }
+    },
+    {
+      "i": 25,
+      "input": "What's the point of splitting the data into folds for cross-validation?",
+      "expected": "Cross-validation estimates how well a model generalizes by testing it on held-out data splits.",
+      "Neural": {
+        "answer": "The capital of France is Paris.",
+        "candidate": "The capital of France is Paris.",
+        "score": 0.6161702871322632,
+        "correct": false,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "Cross-validation estimates how well a model generalizes by testing it on held-out data splits.",
+        "score": 0.32940495377338336,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": "The capital of France is Paris.",
+        "candidate": "The capital of France is Paris.",
+        "score": 0.4245866303896176,
+        "correct": false,
+        "path": "Hybrid"
+      }
+    },
+    {
+      "i": 26,
+      "input": "How would a Bayesian update a belief after seeing fresh evidence?",
+      "expected": "Bayesian inference updates beliefs by combining prior probability with new evidence.",
+      "Neural": {
+        "answer": "Goodbye! Come back whenever you want to improve the model.",
+        "candidate": "Goodbye! Come back whenever you want to improve the model.",
+        "score": 0.21196362376213074,
+        "correct": false,
+        "path": "Neural · low"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "Bayesian inference updates beliefs by combining prior probability with new evidence.",
+        "score": 0.24907155396032335,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "Goodbye! Come back whenever you want to improve the model.",
+        "score": 0.137776355445385,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 27,
+      "input": "What does it mean for two quantum particles to be entangled?",
+      "expected": "Entanglement links quantum systems so measurements are correlated beyond classical expectations.",
+      "Neural": {
+        "answer": "Entanglement links quantum systems so measurements are correlated beyond classical expectations.",
+        "candidate": "Entanglement links quantum systems so measurements are correlated beyond classical expectations.",
+        "score": 0.318109393119812,
+        "correct": true,
+        "path": "Neural · low"
+      },
+      "Retrieval": {
+        "answer": "Entanglement links quantum systems so measurements are correlated beyond classical expectations.",
+        "candidate": "Entanglement links quantum systems so measurements are correlated beyond classical expectations.",
+        "score": 0.38239248049527313,
+        "correct": true,
+        "path": "Retrieval"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "Entanglement links quantum systems so measurements are correlated beyond classical expectations.",
+        "score": 0.3406084737012234,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 28,
+      "input": "What did Emmy Noether's theorem say about conservation laws?",
+      "expected": "Noether’s theorem connects continuous symmetries with conservation laws.",
+      "Neural": {
+        "answer": "Noether’s theorem connects continuous symmetries with conservation laws.",
+        "candidate": "Noether’s theorem connects continuous symmetries with conservation laws.",
+        "score": 0.7085669040679932,
+        "correct": true,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "Noether’s theorem connects continuous symmetries with conservation laws.",
+        "score": 0.33443653887245595,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": "Noether’s theorem connects continuous symmetries with conservation laws.",
+        "candidate": "Noether’s theorem connects continuous symmetries with conservation laws.",
+        "score": 0.5776212762495552,
+        "correct": true,
+        "path": "Hybrid"
+      }
+    },
+    {
+      "i": 29,
+      "input": "Could you give me a quick definition of gauge symmetry in physics?",
+      "expected": "Gauge symmetry is a local invariance principle that constrains interactions in field theories.",
+      "Neural": {
+        "answer": "Gauge symmetry is a local invariance principle that constrains interactions in field theories.",
+        "candidate": "Gauge symmetry is a local invariance principle that constrains interactions in field theories.",
+        "score": 0.5377376675605774,
+        "correct": true,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": "Gauge symmetry is a local invariance principle that constrains interactions in field theories.",
+        "candidate": "Gauge symmetry is a local invariance principle that constrains interactions in field theories.",
+        "score": 0.3588856073637351,
+        "correct": true,
+        "path": "Retrieval"
+      },
+      "Hybrid": {
+        "answer": "Gauge symmetry is a local invariance principle that constrains interactions in field theories.",
+        "candidate": "Gauge symmetry is a local invariance principle that constrains interactions in field theories.",
+        "score": 0.4751394464916826,
+        "correct": true,
+        "path": "Hybrid"
+      }
+    },
+    {
+      "i": 30,
+      "input": "How much of the past matters when predicting the next step in a Markov chain?",
+      "expected": "A Markov chain is a process where the next state depends only on the current state.",
+      "Neural": {
+        "answer": "A Markov chain is a process where the next state depends only on the current state.",
+        "candidate": "A Markov chain is a process where the next state depends only on the current state.",
+        "score": 0.6374925971031189,
+        "correct": true,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "A Markov chain is a process where the next state depends only on the current state.",
+        "score": 0.3385819480778341,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": "A Markov chain is a process where the next state depends only on the current state.",
+        "candidate": "A Markov chain is a process where the next state depends only on the current state.",
+        "score": 0.5328738699442692,
+        "correct": true,
+        "path": "Hybrid"
+      }
+    },
+    {
+      "i": 31,
+      "input": "How does an artificial neural net learn patterns?",
+      "expected": "A neural network is a layered mathematical model that learns patterns by adjusting connection weights.",
+      "Neural": {
+        "answer": "Check return statements, variable names, async timing, and whether the value exists before using it.",
+        "candidate": "Check return statements, variable names, async timing, and whether the value exists before using it.",
+        "score": 0.28522464632987976,
+        "correct": false,
+        "path": "Neural · low"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "A neural network is a layered mathematical model that learns patterns by adjusting connection weights.",
+        "score": 0.22874973630228915,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "A neural network is a layered mathematical model that learns patterns by adjusting connection weights.",
+        "score": 0.22874973630228915,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 32,
+      "input": "My JS function keeps returning undefined. What should I check?",
+      "expected": "Check return statements, variable names, async timing, and whether the value exists before using it.",
+      "Neural": {
+        "answer": "You’re welcome!",
+        "candidate": "You’re welcome!",
+        "score": 0.12703916430473328,
+        "correct": false,
+        "path": "Neural · low"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "Check return statements, variable names, async timing, and whether the value exists before using it.",
+        "score": 0.16995971626076767,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "Check return statements, variable names, async timing, and whether the value exists before using it.",
+        "score": 0.1301856196583488,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 33,
+      "input": "How can I centre a div both horizontally and vertically with CSS?",
+      "expected": "Use a flex parent with display:flex, align-items:center, and justify-content:center.",
+      "Neural": {
+        "answer": "Use a flex parent with display:flex, align-items:center, and justify-content:center.",
+        "candidate": "Use a flex parent with display:flex, align-items:center, and justify-content:center.",
+        "score": 0.43510428071022034,
+        "correct": true,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "Use a flex parent with display:flex, align-items:center, and justify-content:center.",
+        "score": 0.2743247467719423,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "Use a flex parent with display:flex, align-items:center, and justify-content:center.",
+        "score": 0.2743247467719423,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 34,
+      "input": "How does OAuth let an app access my account without knowing my password?",
+      "expected": "OAuth lets users grant limited access with tokens instead of sharing passwords.",
+      "Neural": {
+        "answer": "The model may be matching surface tokens instead of meaning. Add a corrected training example and retrain.",
+        "candidate": "The model may be matching surface tokens instead of meaning. Add a corrected training example and retrain.",
+        "score": 0.13257944583892822,
+        "correct": false,
+        "path": "Neural · low"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "OAuth lets users grant limited access with tokens instead of sharing passwords.",
+        "score": 0.1799546429210661,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "The model may be matching surface tokens instead of meaning. Add a corrected training example and retrain.",
+        "score": 0.10381573586113209,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 35,
+      "input": "Is a fake bank email asking for my login details an example of phishing?",
+      "expected": "Phishing is a trick that impersonates a trusted source to steal sensitive information.",
+      "Neural": {
+        "answer": "Phishing is a trick that impersonates a trusted source to steal sensitive information.",
+        "candidate": "Phishing is a trick that impersonates a trusted source to steal sensitive information.",
+        "score": 0.1770208179950714,
+        "correct": true,
+        "path": "Neural · low"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "Phishing is a trick that impersonates a trusted source to steal sensitive information.",
+        "score": 0.21974595133691677,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "Phishing is a trick that impersonates a trusted source to steal sensitive information.",
+        "score": 0.19197461466471727,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 36,
+      "input": "I'm overwhelmed by everything on my plate right now.",
+      "expected": "I’m sorry you’re dealing with that. Try breaking the problem into one small next step.",
+      "Neural": {
+        "answer": "The model may be matching surface tokens instead of meaning. Add a corrected training example and retrain.",
+        "candidate": "The model may be matching surface tokens instead of meaning. Add a corrected training example and retrain.",
+        "score": 0.1791910082101822,
+        "correct": false,
+        "path": "Neural · low"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "I can learn new examples when you add them to the dataset and retrain or save them locally.",
+        "score": 0.0861536582908334,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "The model may be matching surface tokens instead of meaning. Add a corrected training example and retrain.",
+        "score": 0.0861536582908334,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 37,
+      "input": "Sorry, I'm lost. I didn't follow that explanation.",
+      "expected": "No problem. Tell me the part that feels unclear and I can explain it another way.",
+      "Neural": {
+        "answer": "No problem. Tell me the part that feels unclear and I can explain it another way.",
+        "candidate": "No problem. Tell me the part that feels unclear and I can explain it another way.",
+        "score": 0.3154802918434143,
+        "correct": true,
+        "path": "Neural · low"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "Knowledge distillation trains a smaller student model to imitate a larger teacher model.",
+        "score": 0.15598015070569551,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "No problem. Tell me the part that feels unclear and I can explain it another way.",
+        "score": 0.15598015070569551,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 38,
+      "input": "You've got that wrong. I have a correction for you.",
+      "expected": "Thanks for catching that. Add the corrected response and I can learn it after retraining.",
+      "Neural": {
+        "answer": "Thanks for catching that. Add the corrected response and I can learn it after retraining.",
+        "candidate": "Thanks for catching that. Add the corrected response and I can learn it after retraining.",
+        "score": 0.13019084930419922,
+        "correct": true,
+        "path": "Neural · low"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "Glad I could help.",
+        "score": 0.14506726209717716,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "Glad I could help.",
+        "score": 0.11735885861554946,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 39,
+      "input": "Which city is the French capital?",
+      "expected": "The capital of France is Paris.",
+      "Neural": {
+        "answer": "The capital of France is Paris.",
+        "candidate": "The capital of France is Paris.",
+        "score": 0.872028112411499,
+        "correct": true,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": "The capital of France is Paris.",
+        "candidate": "The capital of France is Paris.",
+        "score": 0.4177053951800109,
+        "correct": true,
+        "path": "Retrieval"
+      },
+      "Hybrid": {
+        "answer": "The capital of France is Paris.",
+        "candidate": "The capital of France is Paris.",
+        "score": 0.7130151613804782,
+        "correct": true,
+        "path": "Hybrid"
+      }
+    },
+    {
+      "i": 40,
+      "input": "How do plants turn sunlight into food?",
+      "expected": "Photosynthesis lets plants use light, water, and carbon dioxide to make sugars and oxygen.",
+      "Neural": {
+        "answer": "Check return statements, variable names, async timing, and whether the value exists before using it.",
+        "candidate": "Check return statements, variable names, async timing, and whether the value exists before using it.",
+        "score": 0.39799585938453674,
+        "correct": false,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "Prepare tensors, define a model, compile it, then call model.fit with training data.",
+        "score": 0.13567916516341855,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": null,
+        "candidate": "Check return statements, variable names, async timing, and whether the value exists before using it.",
+        "score": 0.13567916516341855,
+        "correct": false,
+        "path": "Abstained"
+      }
+    },
+    {
+      "i": 41,
+      "input": "How do supply and demand affect the price of something?",
+      "expected": "Supply is how much is available; demand is how much people want. Their balance affects price.",
+      "Neural": {
+        "answer": "Supply is how much is available; demand is how much people want. Their balance affects price.",
+        "candidate": "Supply is how much is available; demand is how much people want. Their balance affects price.",
+        "score": 0.7620705366134644,
+        "correct": true,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": "Supply is how much is available; demand is how much people want. Their balance affects price.",
+        "candidate": "Supply is how much is available; demand is how much people want. Their balance affects price.",
+        "score": 0.4561649652050022,
+        "correct": true,
+        "path": "Retrieval"
+      },
+      "Hybrid": {
+        "answer": "Supply is how much is available; demand is how much people want. Their balance affects price.",
+        "candidate": "Supply is how much is available; demand is how much people want. Their balance affects price.",
+        "score": 0.6550035866205026,
+        "correct": true,
+        "path": "Hybrid"
+      }
+    },
+    {
+      "i": 42,
+      "input": "What does it mean to think critically about a claim?",
+      "expected": "Critical thinking means questioning assumptions, checking evidence, and reasoning carefully.",
+      "Neural": {
+        "answer": "Critical thinking means questioning assumptions, checking evidence, and reasoning carefully.",
+        "candidate": "Critical thinking means questioning assumptions, checking evidence, and reasoning carefully.",
+        "score": 0.5344724655151367,
+        "correct": true,
+        "path": "Neural"
+      },
+      "Retrieval": {
+        "answer": null,
+        "candidate": "Critical thinking means questioning assumptions, checking evidence, and reasoning carefully.",
+        "score": 0.33304427487255517,
+        "correct": false,
+        "path": "Abstained"
+      },
+      "Hybrid": {
+        "answer": "Critical thinking means questioning assumptions, checking evidence, and reasoning carefully.",
+        "candidate": "Critical thinking means questioning assumptions, checking evidence, and reasoning carefully.",
+        "score": 0.46397259879023317,
+        "correct": true,
+        "path": "Hybrid"
+      }
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+PASS Bundled small model active at offline startup
+PASS Single JSON download includes model, training snapshot and live data
+PASS Three separate downloads match the bundle byte for byte for weights and agree on metadata
+PASS Reset clears model availability and leaves retrieval usable
+PASS Loading the bundle restores neural-only predictions
+PASS Named IndexedDB save accepts Unicode and literal angle brackets
+PASS A corrupt import preserves the active model, score and newly taught reply
+PASS Three-file import loads the saved model and replaces the live dataset as stated
+PASS Named checkpoint survives a reload and restores its distinct live and training data
+PASS Restoring the bundled student keeps the live dataset
+PASS Deleting a saved checkpoint preserves in-memory weights
+PASS No browser exceptions or HTTP(S) requests
+Passed 12 offline model UI scenarios

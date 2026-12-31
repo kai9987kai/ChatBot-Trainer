@@ -1,0 +1,25 @@
+✔ All 43 starter prompts resolve correctly before training (106.95117ms)
+✔ Parsing preserves nested v2 conversations, aliases and role-based chat (57.629433ms)
+✔ CSV and TSV accept quoted multiline fields, embedded quotes and column aliases (12.707777ms)
+✔ Duplicate cleanup keeps conflicting answers, punctuation and Unicode distinct (26.817989ms)
+✔ Character fallback supports unseen spellings without inflating TF-IDF cosine (14.788845ms)
+✔ Sparse retrieval agrees with dense cosine for all documents and keeps stable ordering (80.385516ms)
+✔ V2.5 tokenizer preserves original feature order and exact float32 values (1.053278ms)
+✔ Corpus snapshots preserve predictions across a metadata round-trip and later edits (76.180876ms)
+✔ Question framing preserves evidence and discounts changed template terms (47.243622ms)
+
+============================
+Hi, looks like you are running TensorFlow.js in Node.js. To speed things up dramatically, install our node backend, visit https://github.com/tensorflow/tfjs-node for more details. 
+============================
+✔ Stratification never excludes a response from training (199.936916ms)
+✔ Seeded CPU runs match, best weights are restored, students inherit the split (2802.416669ms)
+✔ Stop works during both fits, failed callbacks leave no tensors behind (343.86975ms)
+✔ Embedded student checkpoint recognises all 43 training examples and matches the feature map (93.582547ms)
+ℹ tests 13
+ℹ suites 0
+ℹ pass 13
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5105.560413

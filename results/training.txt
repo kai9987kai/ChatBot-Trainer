@@ -1,0 +1,5 @@
+PASS  Offline starter, dataset replacement, validation and training settings
+PASS  Teacher, student, shared validation-only scoring, three-path scoring and JSON exports
+PASS  Both stop paths preserve exact predictions, timestamps and model switching
+PASS  Live teaching, frozen neural snapshot, distillation guard and undo
+PASS  Evaluation refresh after background training, no page errors or HTTP requests
